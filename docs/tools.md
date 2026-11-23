@@ -1,16 +1,20 @@
 # Tools
 
-Site Insights by KKV Labs has 17 tools. Every tool is read only: each one is marked `readOnlyHint: true` and `destructiveHint: false`, and Google is asked for `analytics.readonly` and `webmasters.readonly` only.
+Site Insights by KKV Labs has 24 tools. Every tool is read only: each one is marked `readOnlyHint: true` and `destructiveHint: false`. Google is asked for `analytics.readonly` and `webmasters.readonly` only, and if you connect Bing, Microsoft is asked for `webmaster.read` only.
 
 You do not call these yourself. Ask your assistant a question in plain English and it picks the tool. This page is for when you want to know what each one does.
 
 ## Things every tool shares
 
 - **site:** the site's domain (example.com) or the label you gave it. You can leave it out when your account has exactly one site switched on. An unknown name returns an error that lists your switched on sites, and it does not count as a lookup.
-- **raw:** `true` returns Google's response exactly as Google sent it. For the computed tools, that means every Google request and response the tool used.
+- **raw:** `true` returns Google's response exactly as Google sent it. For the computed tools, that means every Google request and response the tool used. `why_did_it_drop`, `client_report` and the Bing tools do not take raw.
 - **Every row.** Tools return every row and field Google sends. Big results are paged, never cut. The computed tools take `offset` and `page_size` (default 1,000, max 5,000) and say how many rows remain. The direct tools use Google's own paging (`start_row` for Search Console, `offset` for GA4).
 - **Dates.** `period` is one of `last_7_days`, `last_28_days` (the default), `last_90_days`, `last_3_months`, `last_6_months`, `last_12_months`, `last_month` or `this_month`. Or pass `start_date` and `end_date` (YYYY-MM-DD). Named periods end when data is complete: Search Console 3 days ago, GA4 yesterday. Every answer states its dates.
 - **Compare.** Where a tool shows change, `compare` is `previous_period` (the default: same length, right before), `previous_year` or `none`.
+- **Receipt.** Answers carry a `receipt.summary`: one line with the source and the dates the answer was built from, so the assistant can quote them next to the numbers.
+- **Next step.** Every analysis answer ends with `next_step` (one concrete thing to do) and `next_step_based_on` (the numbers it comes from). Both are built from numbers in that same answer. When no rule fits, no step is added. The direct Google tools do not add one.
+- **Site notes.** If you wrote notes about a site on your account page, `site_overview`, `traffic_drops`, `client_report` and `why_did_it_drop` return your most recent ones, marked as your own words, so the assistant can line them up with changes.
+- **Google permission.** If Analytics or Search Console was unticked on Google's permission screen, tools say to reconnect Google and tick both boxes. Use Reconnect Google on your account page.
 - **Search Console options.** `search_type` is `web` (default), `image`, `video`, `news`, `discover` or `googleNews`. `data_state` is `final` (default, complete data only) or `all` (include fresh, still changing data).
 
 ## Your account
@@ -31,7 +35,7 @@ These do the maths on our server: changes, percentages, the GA4 to Search Consol
 
 ### site_overview
 
-**Returns:** a performance summary for one site with the change against a comparison period. From GA4: sessions, users, new and active users, engaged sessions, engagement rate, key events, page views and average session duration. From Search Console: clicks, impressions, CTR, average position and the daily series. Plus the top 10 search queries, pages, traffic channels and landing pages.
+**Returns:** a performance summary for one site with the change against a comparison period. From GA4: sessions, users, new and active users, engaged sessions, engagement rate, key events, page views and average session duration. From Search Console: clicks, impressions, CTR, average position and the daily series. Plus the top 10 search queries, pages, traffic channels and landing pages. When Bing is connected and the site is paired, also Bing clicks and impressions with change. Your site notes come back too.
 
 **Parameters:** site, period or start and end dates, compare, search type, data state, raw.
 
@@ -55,7 +59,7 @@ These do the maths on our server: changes, percentages, the GA4 to Search Consol
 
 ### traffic_drops
 
-**Returns:** every page and search query that lost Search Console clicks, and every landing page that lost GA4 sessions, against a comparison period. Largest loss first, with the day each drop started and the site totals.
+**Returns:** every page and search query that lost Search Console clicks, and every landing page that lost GA4 sessions, against a comparison period. Largest loss first, with the day each drop started and the site totals. Your site notes come back too.
 
 **Parameters:** site, dates, compare, search type, data state, paging, raw.
 
@@ -94,6 +98,70 @@ These do the maths on our server: changes, percentages, the GA4 to Search Consol
 **Counts as:** one lookup, however many sites it covers.
 
 **Example question:** "Rank all my sites by clicks this month and show the change."
+
+### all_sites_summary
+
+**Returns:** every switched on site in one table: Search Console clicks and impressions, GA4 sessions, key events and AI assistant sessions, each with change against the previous period, and a status (up, down or flat). Sites that dropped come first, with the pages that lost the most clicks. When Bing is connected, each paired site also gets Bing clicks and impressions.
+
+**Parameters:** `sites` (a list of domains or labels, up to 50; default every switched on site), dates (default `last_7_days`), compare, raw.
+
+**Counts as:** one lookup, however many sites it covers.
+
+**Example question:** "How are all my sites doing this week?"
+
+### why_did_it_drop
+
+**Returns:** why Google traffic dropped for one site, in one call. The change in clicks split into the part from impressions and the part from click rate, when the drop started, and the pages and queries that lost the most clicks, each with its cause (rankings fell, fewer searches, lower click rate or not indexed). Plus today's index status for the 3 pages that lost most, GA4 organic sessions, Bing when connected, and your site notes.
+
+**Parameters:** site, dates (default `last_28_days`, compared with the 28 days before), compare.
+
+**Example question:** "Why did my client's site lose clicks this month?"
+
+### client_report
+
+**Returns:** everything needed for a client-ready performance report on one site: key GA4 and Search Console numbers with changes, channels, top queries and pages, AI assistant visits, pages that dropped, quick wins, Bing when connected, your site notes, and a layout to follow. The assistant writes the report in the chat. The answer also has a link that opens the report laid out on one page, signed in to Site Insights, with Save as PDF and Save as image buttons. That page is built live when you open it. Site Insights does not store reports or make share links.
+
+**Parameters:** site, `client_name` (the name on the report; default the site's label or domain), dates (default last month, compared with the month before), compare.
+
+**Example question:** "Write last month's client report for example.com."
+
+## Bing Webmaster Tools
+
+These read Bing Webmaster Tools for one site. They need Bing connected on your account page (Connect Bing at https://insights.kkvlabs.com/account). Bing is optional and on every plan. Bing sites are matched to your sites by domain.
+
+Bing keeps about 6 months of history and groups query and page stats by week, so date ranges match whole weeks. `period` defaults to `last_28_days`. Bing's Copilot and AI Performance data is not included.
+
+### bing_overview
+
+**Returns:** Bing clicks, impressions and CTR with change against the previous period, the daily series, the top 10 queries and pages, and the number of pages in Bing's index.
+
+**Parameters:** site, dates, compare.
+
+**Example question:** "How did example.com do on Bing this month?"
+
+### bing_top_queries
+
+**Returns:** every Bing search query for one site, with clicks, impressions, CTR, average position and the previous period's clicks and impressions. Ranked by clicks.
+
+**Parameters:** site, dates, compare, `contains` (only queries with this text), paging.
+
+**Example question:** "Which Bing queries bring me the most clicks?"
+
+### bing_top_pages
+
+**Returns:** every page of one site that appears in Bing search, with clicks, impressions, CTR, average position and the previous period's numbers. Ranked by clicks.
+
+**Parameters:** site, dates, compare, `contains` (only page URLs with this text), paging.
+
+**Example question:** "Which of my blog pages get clicks from Bing?"
+
+### bing_crawl_issues
+
+**Returns:** crawl problems Bing found on one site (4xx and 5xx responses, redirects, pages blocked by robots.txt, DNS and timeout errors, malware), with counts per issue, every affected URL, and the last 30 days of crawl stats including pages in Bing's index.
+
+**Parameters:** site, paging.
+
+**Example question:** "Does Bing have any crawl errors for my site?"
 
 ## Direct Search Console tools
 
@@ -171,6 +239,6 @@ These call the GA4 Data API and return every row and field Google sends.
 
 ## Lookups and plans
 
-A lookup is one tool call. One question can use two or three. The Free plan has 10 lookups a day, and the count resets at midnight UTC. Pro and Agency have no daily limit under fair use. `list_sites` is free, `compare_sites` and `run_ga4_batch_reports` count as one each, and a wrong site name costs nothing.
+A lookup is one tool call. One question can use two or three. The Free plan has 10 lookups a day, and the count resets at midnight UTC. Pro and Agency have no daily limit under fair use. `list_sites` is free, `compare_sites`, `all_sites_summary` and `run_ga4_batch_reports` count as one each, and a wrong site name costs nothing.
 
 [Back to README](../README.md)

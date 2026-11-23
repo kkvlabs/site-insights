@@ -40,6 +40,15 @@ A Google account that can see the GA4 property or the Search Console site. Viewe
 **The assistant says my site is not connected. What now?**
 Open https://insights.kkvlabs.com/account and switch the site on. Then ask again in a new chat.
 
+**I see "insufficient permission" or "Reconnect Google and tick both boxes". What now?**
+Google's permission screen has a box for Analytics and a box for Search Console. If one was unticked, Site Insights cannot read that data. Open https://insights.kkvlabs.com/account, click Reconnect Google and tick both boxes. Access is still read only.
+
+**My client sites are under different Google accounts. Can I use them all?**
+Yes. On the account page, click Add another Google account and sign in with the other login. It gets the same read only Google permissions. Sites from every linked account are listed together and paired by domain.
+
+**Can it read Bing Webmaster Tools?**
+Yes, if you connect it. Click Connect Bing on https://insights.kkvlabs.com/account. It is optional and on every plan, and asks Microsoft for read only access (`webmaster.read`). Bing sites are matched to your sites by domain. Bing keeps about 6 months of history and groups query and page stats by week. Bing's Copilot and AI Performance data is not included. To remove it, use Disconnect Bing, or Delete all my data.
+
 ## Data
 
 **Which data can it read?**
@@ -57,13 +66,19 @@ Search Console finishes its numbers about two to three days after the day ends. 
 **Can it see my traffic from ChatGPT, Perplexity and other AI assistants?**
 Yes. The `ai_traffic` tool reads GA4 and reports visits from ChatGPT, Perplexity, Copilot, Gemini, Claude and other assistants: the total, the share of all sessions, each assistant, the landing pages and the trend.
 
+**Can I give a client a PDF report?**
+Yes. Ask "Write last month's client report for example.com" and the assistant writes it in the chat with the `client_report` tool. The answer includes a link, and the account page has a Client report box. Both open the report laid out on one page, where you can save it as a PDF or an image. The page is built live when you open it and nothing is stored.
+
+**What are site notes?**
+Short dated notes you write about a site on the account page, such as "launched the new homepage". They come back with `site_overview`, `traffic_drops`, `client_report` and `why_did_it_drop`, so the assistant can line them up with changes. They are your own words and are stored until you delete them.
+
 **Does the AI make up the numbers?**
-Changes, percentages and the GA4 join are calculated on our server before the answer reaches the AI, so it does not have to do the maths. Ask for raw and you get Google's response exactly as Google sent it, to check the numbers yourself.
+Changes, percentages and the GA4 join are calculated on our server before the answer reaches the AI, so it does not have to do the maths. Each answer states its source and dates in `receipt.summary`, and analysis answers end with one next step built from numbers in that same answer. Ask for raw and you get Google's response exactly as Google sent it, to check the numbers yourself.
 
 ## Safety
 
 **Is it safe to give it access?**
-It asks Google for read only access to Analytics and Search Console, so it cannot change anything. Analytics numbers are kept in a short cache for at most 60 minutes and then deleted. Your Google token is encrypted and never sent to the AI assistant. You can delete all your data with one button. See [privacy-summary.md](privacy-summary.md).
+It asks Google for read only access to Analytics and Search Console (and Microsoft for read only Bing access if you connect Bing), so it cannot change anything. Analytics numbers are kept in a short cache for at most 60 minutes and then deleted. Your Google token is encrypted and never sent to the AI assistant. You can delete all your data with one button. See [privacy-summary.md](privacy-summary.md).
 
 **Can it change my Search Console or GA4 settings?**
 No. It cannot submit sitemaps, remove URLs, or change a setting, a property or a user.

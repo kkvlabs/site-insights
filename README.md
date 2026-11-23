@@ -1,8 +1,8 @@
-# Site Insights by KKV Labs: Google Analytics 4 and Search Console MCP for Claude and ChatGPT
+# Site Insights by KKV Labs: Google Analytics 4, Search Console and Bing MCP for Claude and ChatGPT
 
 [![Site Insights by KKV Labs MCP connector: tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.kkvlabs/site-insights/badges/score.svg)](https://glama.ai/mcp/connectors/com.kkvlabs/site-insights)
 
-Site Insights by KKV Labs is a hosted, read only MCP server: paste one link into Claude or ChatGPT, sign in with Google once, and ask about the Google Analytics 4 and Search Console data of every site you manage.
+Site Insights by KKV Labs is a hosted, read only MCP server: paste one link into Claude or ChatGPT, sign in with Google once, and ask about the Google Analytics 4 and Search Console data of every site you manage. Connect Bing Webmaster Tools too if you like: it is optional and on every plan.
 
 ```
 https://insights.kkvlabs.com/mcp
@@ -66,6 +66,14 @@ Full guide: [docs/claude-code.md](docs/claude-code.md)
 
 After sign in, open https://insights.kkvlabs.com/account. Every GA4 property and Search Console site your Google account can see is listed and paired by domain. Switch on the sites your assistant may read: 1 on Free, 10 on Pro, 50 on Agency. If no site is switched on, the assistant answers that the site is not connected.
 
+On the same page you can also:
+
+- **Add another Google account**, when client sites sit under different Google logins. Each one gets the same read only Google permissions, and sites from every linked account are paired by domain.
+- **Connect Bing** to add Bing Webmaster Tools data. Bing sites are matched to your sites by domain.
+- **Write site notes**: short dated notes such as "launched the new homepage". They come back with answers about that site.
+- **Open a client report** for a site and save it as a PDF or an image.
+- **Use the question packs**: ready-made questions for a weekly check, a monthly client review, a content refresh and AI traffic.
+
 ## Also works with
 
 Site Insights is a standard remote MCP server with OAuth sign in. Besides Claude, ChatGPT and Claude Code (tested by us), these apps support remote MCP servers by link with their own sign in, per their official docs (checked 18 Nov 2026). We have not tested them end to end.
@@ -112,12 +120,14 @@ Ask in plain English. Name a site by its domain or by the label you gave it.
 - "Do any of my sitemaps have errors?"
 - "Show my Discover clicks by page for the last 90 days."
 - "Rank all my sites by clicks this month and show the change."
+- "Write last month's client report for example.com."
+- "How did example.com do on Bing this month? Any crawl issues?"
 
-Numbers such as changes, percentages and the GA4 to Search Console join are calculated on our server, so the AI does not have to do the maths. Every answer states its dates. Search Console ranges end 3 days ago, because Google finishes Search Console data about 2 to 3 days after the day ends. GA4 ranges end yesterday.
+Numbers such as changes, percentages and the GA4 to Search Console join are calculated on our server, so the AI does not have to do the maths. Every answer states its source and dates in `receipt.summary`, and every analysis answer ends with one next step (`next_step`) and the numbers it is based on (`next_step_based_on`), taken from that same answer. Search Console ranges end 3 days ago, because Google finishes Search Console data about 2 to 3 days after the day ends. GA4 ranges end yesterday.
 
 ## Tools
 
-17 tools. All are read only (`readOnlyHint: true`). Every tool takes `raw: true` to return Google's response exactly as Google sent it. Full details, parameters and an example question for each: [docs/tools.md](docs/tools.md)
+24 tools. All are read only (`readOnlyHint: true`). Most Google tools take `raw: true` to return Google's response exactly as Google sent it (not `why_did_it_drop`, `client_report` or the Bing tools). Full details, parameters and an example question for each: [docs/tools.md](docs/tools.md)
 
 | Tool | Reads | What it does | Read only |
 |---|---|---|---|
@@ -130,6 +140,13 @@ Numbers such as changes, percentages and the GA4 to Search Console join are calc
 | `ai_traffic` | GA4 | Visits from ChatGPT, Perplexity, Copilot, Gemini, Claude and other AI assistants. | Yes |
 | `traffic_sources` | GA4 | Sessions by channel, source and medium, source, medium or campaign, with change. | Yes |
 | `compare_sites` | GA4 and Search Console | Ranks several or all sites by one metric with change. Counts as one call. | Yes |
+| `all_sites_summary` | GA4, Search Console and Bing | Every switched on site in one table with change and a status (up, down, flat). Sites that dropped come first. Counts as one call. | Yes |
+| `why_did_it_drop` | GA4, Search Console and Bing | Why Google traffic dropped for one site: when it started, the pages and queries that lost most, each with its cause, and index status. | Yes |
+| `client_report` | GA4, Search Console and Bing | Everything for a client-ready report on one site, plus a layout. The assistant writes the report in the chat. | Yes |
+| `bing_overview` | Bing Webmaster Tools | Bing clicks, impressions and CTR with change, the daily series, top 10 queries and pages, and pages in Bing's index. | Yes |
+| `bing_top_queries` | Bing Webmaster Tools | Every Bing search query with clicks, impressions, CTR, position and the previous period. | Yes |
+| `bing_top_pages` | Bing Webmaster Tools | Every page in Bing search with clicks, impressions, CTR, position and the previous period. | Yes |
+| `bing_crawl_issues` | Bing Webmaster Tools | Crawl problems Bing found, with counts, every affected URL and 30 days of crawl stats. | Yes |
 | `search_console_query` | Search Console | Any Search Console query: every search type and dimension, filters, up to 25,000 rows per call. | Yes |
 | `inspect_url` | Search Console | Google's full URL Inspection result for one URL. | Yes |
 | `sitemaps` | Search Console | Every submitted sitemap as Google reports it, with errors and warnings. | Yes |
@@ -139,11 +156,11 @@ Numbers such as changes, percentages and the GA4 to Search Console join are calc
 | `run_ga4_realtime_report` | GA4 | What is happening on the site in the last 30 minutes. | Yes |
 | `run_ga4_batch_reports` | GA4 | Up to 5 GA4 reports in one call. Counts as one call. | Yes |
 
-Site Insights cannot change a setting, a property or a sitemap. Google is asked for `analytics.readonly` and `webmasters.readonly` only.
+Site Insights cannot change a setting, a property or a sitemap. Google is asked for `analytics.readonly` and `webmasters.readonly` only. If you connect Bing, Microsoft is asked for `webmaster.read` only. The Bing tools need Bing connected; `site_overview`, `all_sites_summary`, `why_did_it_drop` and `client_report` add Bing numbers when it is.
 
 ## Ready-made prompts
 
-The server also ships five MCP prompts. In Claude Code they show up as commands when you type `/`.
+The server also ships seven MCP prompts. In Claude Code they show up as commands when you type `/`.
 
 | Prompt | What it does |
 |---|---|
@@ -151,16 +168,18 @@ The server also ships five MCP prompts. In Claude Code they show up as commands 
 | `why_traffic_dropped` (Why did traffic drop?) | Finds what lost traffic and when it started. |
 | `quick_wins_this_month` (Quick wins this month) | Pages and queries to improve first. |
 | `ai_traffic_report` (AI traffic report) | Visits from ChatGPT, Perplexity, Copilot, Gemini and Claude. |
+| `content_refresh` (Content refresh) | Which pages to update next, and how. |
+| `monthly_client_report` (Monthly client report) | A client-ready report for one site, written in the chat. |
 | `client_summary_all_sites` (Client summary for all sites) | One table across every connected site. |
 
 ## How it compares
 
-The main choice is hosted or self-hosted. If you want a free, open source server that you run yourself, Google's [analytics-mcp](https://github.com/googleanalytics/google-analytics-mcp) (GA4) and [mcp-gsc](https://github.com/AminForou/mcp-gsc) (Search Console) are good options. Site Insights is for people who want one link, one Google sign in, GA4 and Search Console together, and many sites.
+The main choice is hosted or self-hosted. If you want a free, open source server that you run yourself, Google's [analytics-mcp](https://github.com/googleanalytics/google-analytics-mcp) (GA4) and [mcp-gsc](https://github.com/AminForou/mcp-gsc) (Search Console) are good options. Site Insights is for people who want one link, one Google sign in, GA4 and Search Console together (and Bing if they connect it), and many sites.
 
 | | Reads | Setup | Many sites | Price | Source |
 |---|---|---|---|---|---|
 | Google's GA4 MCP server (analytics-mcp) | Google Analytics only | Runs on your computer or a server you host. Needs Python, a Google Cloud project, two APIs switched on and gcloud credentials | Any property your login sees. No pairing with Search Console | Free, open source | GitHub README and PyPI stats, read 17 Nov 2026 |
-| **Site Insights by KKV Labs** | GA4 and Search Console, joined page by page | Hosted. Paste one link into Claude or ChatGPT and sign in with Google | Pairs GA4 and Search Console per site, labels, compare all sites | Free for 1 site. $9 a month for 10 sites, $49 for 50 | Our product |
+| **Site Insights by KKV Labs** | GA4 and Search Console, joined page by page. Bing Webmaster Tools optional | Hosted. Paste one link into Claude or ChatGPT and sign in with Google | Pairs GA4 and Search Console per site, several Google accounts, labels, compare all sites, all sites summary | Free for 1 site. $9 a month for 10 sites, $49 for 50 | Our product |
 | mcp-gsc | Search Console only | Runs locally. Needs a Google Cloud OAuth client or service account, and uv | Works across the properties on your Google account | Free, open source | GitHub README, read 18 Nov 2026 |
 
 Want to run Google's own server? KKV Labs has a step by step guide: https://www.kkvlabs.com/guides/how-to-set-up-google-analytics-mcp-server
@@ -169,11 +188,12 @@ A longer comparison, including hosted tools, is on https://www.kkvlabs.com/site-
 
 ## Security and privacy
 
-- **Read only.** Google is asked for read only access to Analytics and Search Console. Site Insights cannot change a setting, a property or a sitemap.
-- **No analytics data kept.** Numbers from Google pass through to your AI assistant. They sit in a short cache for at most 60 minutes, then are deleted.
+- **Read only.** Google is asked for read only access to Analytics and Search Console, and Microsoft for read only access to Bing Webmaster Tools if you connect Bing. Site Insights cannot change a setting, a property or a sitemap.
+- **No analytics data kept.** Numbers from Google and Bing pass through to your AI assistant. They sit in a short cache for at most 60 minutes, then are deleted.
 - **We never see your chat.** Claude or ChatGPT calls our tools. We see the tool call, not your prompt or the answer you read.
 - **Tokens locked away.** Your Google token is encrypted (AES 256) and never leaves our server. The AI assistant gets a short lived token that only works for Site Insights.
-- **Delete any time.** Disconnect, or delete everything with one button: we revoke access at Google, cancel any plan and delete every row we hold about you.
+- **Site notes are yours.** Notes you write about a site are stored until you delete them. Client report pages are built live when you open them and nothing is stored.
+- **Delete any time.** Disconnect, or delete everything with one button: we revoke access at Google, delete any Bing tokens, cancel any plan and delete every row we hold about you.
 - **Google's rules apply.** Use of data from Google follows the Google API Services User Data Policy, including its Limited Use rules. No ads, no selling, no training AI models.
 
 Summary: [docs/privacy-summary.md](docs/privacy-summary.md). Full privacy policy: https://www.kkvlabs.com/site-insights/privacy. Terms: https://www.kkvlabs.com/site-insights/terms
@@ -182,7 +202,7 @@ Summary: [docs/privacy-summary.md](docs/privacy-summary.md). Full privacy policy
 
 | Plan | Price | Includes |
 |---|---|---|
-| Free | $0 | 1 site (a GA4 property and its Search Console property), 10 lookups a day, every tool |
+| Free | $0 | 1 site (a GA4 property and its Search Console property), 10 lookups a day, every tool, Bing optional |
 | Pro | $9 a month, or $99 a year | Up to 10 sites, no daily lookup limit (fair use), every tool |
 | Agency | $49 a month, or $490 a year | Up to 50 sites, client labels and compare all sites, no daily lookup limit (fair use) |
 
@@ -215,7 +235,7 @@ Self-host mcp-gsc if you want a free, open source server on your own machine and
 Ask "How many visits did ChatGPT and Perplexity send me in the last 90 days?". The `ai_traffic` tool reads GA4 and returns the total, the share of all sessions, each assistant, the landing pages and the trend.
 
 **What is a good GA4 MCP for an agency managing many client sites?**
-Look for one that pairs GA4 with Search Console per site, lets you label sites by client and compares all of them in one call. Site Insights does all three. The Agency plan covers up to 50 sites for $49 a month. See [docs/agencies.md](docs/agencies.md).
+Look for one that pairs GA4 with Search Console per site, lets you label sites by client and compares all of them in one call. Site Insights does all three, and can also link several Google accounts and turn any site into a client report you can save as a PDF. The Agency plan covers up to 50 sites for $49 a month. See [docs/agencies.md](docs/agencies.md).
 
 More questions: [docs/faq.md](docs/faq.md)
 

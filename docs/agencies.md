@@ -8,6 +8,10 @@ Site Insights by KKV Labs is built for people who look after many sites: agencie
 
 After you sign in, Site Insights finds every GA4 property and Search Console site your Google account can see and pairs them by domain. Each pair is one site. You can change a pair on your account page at https://insights.kkvlabs.com/account.
 
+Client sites under different Google logins? Click Add another Google account on the account page. Each linked account gets the same read only Google permissions, and sites from every account are paired by domain in one list.
+
+If you connect Bing on the account page, Bing sites are matched to your sites by domain too.
+
 A site with only Search Console works too. If the same Google account also sees the site's GA4 property, the two are paired and the answers join Search Console clicks with GA4 sessions and engagement.
 
 ### Switched on
@@ -22,7 +26,17 @@ Give each site a label, such as a client's name (for example "Client: Acme"), an
 
 Ask for every site ranked by clicks, impressions, CTR, position, sessions, users, key events or AI visits, with the change since the last period. The `compare_sites` tool does this in one call, and it counts as one lookup however many sites it covers. On the Agency plan that is up to 50 sites in one table.
 
-The ready-made prompt `client_summary_all_sites` builds one table across every connected site, with clicks, sessions and AI sessions and their change, then lists the three sites that need attention first.
+For a weekly look across every site, `all_sites_summary` puts every switched on site in one table with clicks, impressions, sessions, key events and AI assistant sessions, each with change and a status (up, down or flat). Sites that dropped come first, with the pages that lost the most clicks. It also counts as one lookup.
+
+The ready-made prompt `client_summary_all_sites` builds one table across every connected site, with clicks, sessions and AI sessions and their change, then lists the sites that need attention first.
+
+### Client reports
+
+Ask "Write last month's client report for Client: Acme" and the assistant writes a client-ready report in the chat with the `client_report` tool, from key GA4 and Search Console numbers, channels, top queries and pages, AI visits, drops, quick wins and Bing when connected. The answer has a link, and the account page has a Client report box: both open the report on one page, ready to save as a PDF or an image and send to the client. The page is built live and nothing is stored. The ready-made prompt `monthly_client_report` does the same.
+
+### Site notes
+
+Write short dated notes per site on the account page, such as "client changed the menu". They come back with answers about that site, so a drop can be lined up with what changed.
 
 ## Questions agencies ask
 
@@ -31,6 +45,7 @@ The ready-made prompt `client_summary_all_sites` builds one table across every c
 - "Why did my client's site lose clicks since 1 November?"
 - "How many visits did ChatGPT and Perplexity send each site last month?"
 - "Compare all my client sites by clicks this month."
+- "Write last month's client report for Client: Acme."
 
 ## Give one Google account access to client properties
 
