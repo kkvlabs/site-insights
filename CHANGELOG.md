@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-24
+
+- New tools: `help` (short facts on setup, plans and billing, Google accounts, Bing, the client report, notes, privacy, troubleshooting and support) and `open_account_page` (a personal link that opens your account page already signed in; works once, expires in 15 minutes). 26 tools in all.
+- Your first answer after connecting includes a short welcome: which sites are on, your plan, and three questions to try.
+- Sign in: if the Google Analytics or Search Console box is left unticked, Site Insights asks you to tick it before your assistant connects.
+- When a site isn't found, the answer lists the sites your Google account can see and how to add the missing one. Dates sent the wrong way round are swapped instead of failing.
+
 ## 2026-11-23
 
 - New tools: `all_sites_summary`, `client_report` and `why_did_it_drop`, plus a new Bing Webmaster Tools group: `bing_overview`, `bing_top_queries`, `bing_top_pages` and `bing_crawl_issues`. 24 tools in all.

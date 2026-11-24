@@ -1,6 +1,6 @@
 # Tools
 
-Site Insights by KKV Labs has 24 tools. Every tool is read only: each one is marked `readOnlyHint: true` and `destructiveHint: false`. Google is asked for `analytics.readonly` and `webmasters.readonly` only, and if you connect Bing, Microsoft is asked for `webmaster.read` only.
+Site Insights by KKV Labs has 26 tools. Every tool is read only: each one is marked `readOnlyHint: true` and `destructiveHint: false`. Google is asked for `analytics.readonly` and `webmasters.readonly` only, and if you connect Bing, Microsoft is asked for `webmaster.read` only.
 
 You do not call these yourself. Ask your assistant a question in plain English and it picks the tool. This page is for when you want to know what each one does.
 
@@ -28,6 +28,26 @@ You do not call these yourself. Ask your assistant a question in plain English a
 **Counts as a lookup:** no. Listing your sites is free.
 
 **Example question:** "Which sites can you see, and how many lookups do I have left today?"
+
+### help
+
+**Returns:** short facts about using Site Insights by KKV Labs: getting started, sites, plans and billing, several Google accounts, Bing, the client report PDF, site notes, privacy and deleting data, troubleshooting common errors, and support. Plans and prices come straight from our plan settings.
+
+**Parameters:** `topic` (optional): one of `getting_started`, `sites`, `plans_and_billing`, `google_accounts`, `bing`, `client_report`, `site_notes`, `privacy_and_deleting`, `troubleshooting`, `support`. Leave it out for all topics.
+
+**Counts as a lookup:** no.
+
+**Example question:** "How do I add a site from my client's Google account?"
+
+### open_account_page
+
+**Returns:** a personal link that opens your Site Insights account page already signed in, at the right section: sites, plans, billing, Bing, Google accounts, notes or the client report. The link works once and expires after 15 minutes, so you don't have to sign in with Google again to change a setting.
+
+**Parameters:** `section` (optional): `sites`, `plans`, `billing`, `bing`, `google-accounts`, `notes` or `report`.
+
+**Counts as a lookup:** no.
+
+**Example question:** "I want to connect Bing. Give me the link."
 
 ## Computed tools
 

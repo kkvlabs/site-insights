@@ -127,11 +127,13 @@ Numbers such as changes, percentages and the GA4 to Search Console join are calc
 
 ## Tools
 
-24 tools. All are read only (`readOnlyHint: true`). Most Google tools take `raw: true` to return Google's response exactly as Google sent it (not `why_did_it_drop`, `client_report` or the Bing tools). Full details, parameters and an example question for each: [docs/tools.md](docs/tools.md)
+26 tools. All are read only (`readOnlyHint: true`). Most Google tools take `raw: true` to return Google's response exactly as Google sent it (not `why_did_it_drop`, `client_report` or the Bing tools). Full details, parameters and an example question for each: [docs/tools.md](docs/tools.md)
 
 | Tool | Reads | What it does | Read only |
 |---|---|---|---|
 | `list_sites` | Your account | Your switched on sites, their paired GA4 and Search Console properties, your plan and calls used today. Free, not counted. | Yes |
+| `help` | Site Insights | Short facts on getting started, sites, plans and billing, Google accounts, Bing, the client report, notes, privacy, troubleshooting and support. Not counted. | Yes |
+| `open_account_page` | Your account | A personal link that opens your account page already signed in, at the right section. Works once, expires in 15 minutes. Not counted. | Yes |
 | `site_overview` | GA4 and Search Console | Performance summary for one site with the change against the period before. | Yes |
 | `top_queries` | Search Console | Every Google search query with clicks, impressions, CTR, position and change. | Yes |
 | `top_pages` | GA4 and Search Console | Every landing page: Search Console clicks joined with GA4 sessions, engagement and key events. | Yes |
