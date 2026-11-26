@@ -3,7 +3,10 @@
 ## About Site Insights
 
 **What is Site Insights by KKV Labs?**
-A hosted remote MCP server that lets Claude, ChatGPT and other AI assistants read your Google Analytics 4 and Google Search Console data. You paste one link, `https://insights.kkvlabs.com/mcp`, sign in with Google once, and ask about every site you manage in plain English. It is read only.
+A hosted remote MCP server that lets Claude, ChatGPT and other AI assistants read your Google Analytics 4 (GA4) and Google Search Console (GSC) data, and Bing Webmaster Tools if you connect it. You paste one link, `https://insights.kkvlabs.com/mcp`, sign in with Google once, and ask about every site you manage in plain English. Every Google and Bing tool is read only.
+
+**How do I send feedback or ask for a feature?**
+Email support@kkvlabs.com, we read every message. Or tell your assistant "send Site Insights a feature request" and it sends your words to us with the `feature_request` tool. That tool is the only one that writes anything, and it writes only to Site Insights' own database.
 
 **What is a Google Analytics MCP?**
 MCP (Model Context Protocol) is the standard way Claude, ChatGPT and other AI assistants connect to outside tools. A Google Analytics MCP server gives the assistant tools that read your GA4 data, so you can ask about your traffic in plain English. Site Insights is a hosted one that also reads Search Console.
@@ -66,8 +69,47 @@ Search Console finishes its numbers about two to three days after the day ends. 
 **Can it see my traffic from ChatGPT, Perplexity and other AI assistants?**
 Yes. The `ai_traffic` tool reads GA4 and reports visits from ChatGPT, Perplexity, Copilot, Gemini, Claude and other assistants: the total, the share of all sessions, each assistant, the landing pages and the trend.
 
+**Which channels bring conversions and revenue?**
+Ask "Which channels bring the most conversions and revenue?". The `attribution` tool shows GA4 key events and revenue by channel, source and medium, or campaign, with share and change. Ask for first user scope to see which channel first brought the customer.
+
+**Can it show where visitors come from, by country or device?**
+Yes. `traffic_sources` groups GA4 sessions by channel, source and medium, source, medium, campaign, country, device or landing page, with change.
+
+**Can it tell me which platform dropped?**
+Yes. Ask "Which platform sent fewer visitors this month?". `channel_changes` compares GA4 sessions and key events from Google, Bing, ChatGPT and other AI assistants, social, email, direct and paid, worst first, with Search Console and Bing clicks as a cross-check.
+
+**Can it find keyword cannibalization?**
+Yes. `find_cannibalization` lists searches split between two or more of your pages, flagged when the second page holds 20% or more of impressions, with a suggested page to keep.
+
+**Can it find content decay?**
+Yes. `content_decay` lists pages whose Google clicks fell steadily over the last 3 complete months against the 3 before, with the queries that lost the most.
+
+**Can it check Core Web Vitals?**
+Yes. `page_speed` runs Google PageSpeed Insights on one page of a switched on site: real visitor LCP, INP and CLS when Google has them, the Lighthouse performance score and the top 5 opportunities, on mobile or desktop. The page's address is sent to Google's PageSpeed Insights API; no account data goes with it. Results are cached for 60 minutes.
+
+**Can it split brand and non-brand searches?**
+Yes. `top_queries`, `quick_wins` and `client_report` take `brand`: brand, non_brand or all. Set up to 10 brand terms per site (misspellings too) on the account page. Without them, the terms come from your domain name, for example "example" for example.com.
+
+**Can it spot unusual days and top movers?**
+Yes. `find_anomalies` finds days whose Google clicks or GA4 sessions were far outside the normal range of the 28 days before. `top_movers` lists the queries and pages that gained or lost the most, week on week, month on month or year on year.
+
+**Can it tell if AI Overviews are taking my clicks?**
+`ai_overview_suspects` lists searches where impressions rose, position stayed steady and the click rate fell 25% or more. That pattern often means an AI Overview, but Search Console does not say so directly, so treat them as suspects.
+
+**Can it build a GA4 funnel?**
+Yes. `ga4_funnel` takes 2 to 10 steps, each an event (such as form_start) or a page path, and shows users, completion and drop off at each step.
+
+**Does it flag bot or spam traffic?**
+`site_overview` and `traffic_sources` flag two signs: sessions recorded on hostnames that are not your site, and days with a burst of sessions and very low engagement.
+
+**Can I get answers as CSV?**
+Yes. `top_queries`, `top_pages` and `run_ga4_report` take `format: "csv"`.
+
 **Can I give a client a PDF report?**
-Yes. Ask "Write last month's client report for example.com" and the assistant writes it in the chat with the `client_report` tool. The answer includes a link, and the account page has a Client report box. Both open the report laid out on one page, where you can save it as a PDF or an image. The page is built live when you open it and nothing is stored.
+Yes. Ask "Write last month's client report for example.com" and the assistant writes it in the chat with the `client_report` tool. The answer includes a link, and the account page has a Client report box. Both open the report laid out on one page, where you can save it as a PDF or an image. The page is built live when you open it and nothing is stored. On the Agency plan, the page can show your agency's name and logo instead of the Site Insights credit (set in the Client report section of the account page).
+
+**Can it email me a weekly summary or drop alerts?**
+Yes, if you switch them on in the account page. The weekly email goes out every Monday on every plan, with clicks, sessions, key events and AI assistant visits for your switched on sites. Pro and Agency can also switch on daily drop alerts: one email when a site's 7-day Google clicks fall more than 25% against the 7 days before (from at least 100 clicks), at most once a week per site. Every email has a one click unsubscribe. No numbers are stored for them.
 
 **What are site notes?**
 Short dated notes you write about a site on the account page, such as "launched the new homepage". They come back with `site_overview`, `traffic_drops`, `client_report` and `why_did_it_drop`, so the assistant can line them up with changes. They are your own words and are stored until you delete them.
@@ -78,10 +120,13 @@ Changes, percentages and the GA4 join are calculated on our server before the an
 ## Safety
 
 **Is it safe to give it access?**
-It asks Google for read only access to Analytics and Search Console (and Microsoft for read only Bing access if you connect Bing), so it cannot change anything. Analytics numbers are kept in a short cache for at most 60 minutes and then deleted. Your Google token is encrypted and never sent to the AI assistant. You can delete all your data with one button. See [privacy-summary.md](privacy-summary.md).
+It asks Google for read only access to Analytics and Search Console (and Microsoft for read only Bing access if you connect Bing), so it cannot change anything there. Analytics numbers are kept in a short cache for at most 60 minutes and are never used after that. Your Google token is encrypted and never sent to the AI assistant. You can delete all your data with one button. See [privacy-summary.md](privacy-summary.md).
 
 **Can it change my Search Console or GA4 settings?**
 No. It cannot submit sitemaps, remove URLs, or change a setting, a property or a user.
+
+**Can I limit what one AI app sees?**
+Yes. On the account page, Connected apps lists every AI app that has connected to your account. For each, choose which switched on sites it can see, and switch on Hide search queries to replace query text with a label such as "hidden query 3f9a1c2b". The numbers stay the same, so rankings and totals still work.
 
 **How do I disconnect?**
 In Claude, open the connector and click Disconnect. In ChatGPT, you can manage or disconnect apps in your settings. In Site Insights, open the account page and click Disconnect Google and AI assistants, or Delete all my data. You can also remove access in your Google account settings.
@@ -89,10 +134,13 @@ In Claude, open the connector and click Disconnect. In ChatGPT, you can manage o
 ## Plans
 
 **How many sites can I connect?**
-One on the free plan, 10 on Pro ($9 a month) and 50 on Agency ($49 a month).
+One on the free plan, 10 on Pro ($9 a month or $99 a year) and 50 on Agency ($49 a month or $490 a year). Details: https://www.kkvlabs.com/site-insights/plans
 
 **What is a lookup?**
-One tool call. One question can use two or three, so the Free plan's 10 lookups a day is about three to five questions. Listing your sites is free.
+One tool call. One question can use two or three, so the Free plan's 20 lookups a day is about seven to ten questions. `list_sites`, `help`, `open_account_page` and `feature_request` are free. Lookups reset at midnight UTC. Pro and Agency have no daily limit under fair use.
+
+**Is there a free trial of Pro?**
+Yes: 7 days, card required. We email you 1 day before the first charge. Cancel any time from the account page and you go back to Free. One trial per Google account.
 
 **Can my team use it?**
 Today each person signs in with their own Google account and their own plan. Team seats on one account are planned for a later version.

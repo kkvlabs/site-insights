@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.5.0 (2026-11-26)
+
+- 41 tools in all (was 26). New read only tools:
+  - Drops and trends: `top_movers` (biggest gains and losses, week on week, month on month or year on year), `find_anomalies` (unusual days), `channel_changes` (which platform sent fewer visitors), `ai_overview_suspects` (searches an AI Overview may take clicks from).
+  - Conversions: `attribution` (key events and revenue by channel, session or first user scope) and `ga4_funnel` (a 2 to 10 step GA4 funnel).
+  - Content: `find_cannibalization` (queries split between pages) and `content_decay` (pages losing clicks for 3 months).
+  - Technical: `inspect_urls` (index status for up to 20 URLs in one call) and `page_speed` (Core Web Vitals and Lighthouse from Google PageSpeed Insights).
+  - Bing: `bing_backlinks`, `bing_sitemaps`, `bing_url_info` and `bing_keyword_research`.
+- New tool `feature_request`: sends your feedback or feature request to the KKV Labs team from the chat. It is the only tool that is not read only; it writes only to Site Insights' own database and emails the team. It never touches Google or Bing.
+- Brand vs non-brand: `top_queries`, `quick_wins` and `client_report` take `brand`. Set up to 10 brand terms per site on the account page.
+- `traffic_sources` can group by country, device and landing page. `site_overview` and `traffic_sources` flag likely bot or spam traffic. `quick_wins` uses a CTR benchmark by position. `why_did_it_drop` names Google ranking updates that overlap the period.
+- CSV output (`format: "csv"`) on `top_queries`, `top_pages` and `run_ga4_report`.
+- New prompts: `which_platform_dropped` and `which_channel_converts`. `content_refresh` now uses `content_decay`. 9 prompts in all.
+- Account page: Connected apps (choose which sites each AI app sees, and hide search query text per app), brand terms per site, an opt-in weekly email, and opt-in daily drop alerts (Pro and Agency).
+- Free plan: 20 lookups a day (was 10).
+- Pro: 7-day free trial, card required, with a reminder email 1 day before the first charge. Cancel any time and you go back to Free.
+- Agency: white-label client report with your agency's name and logo.
+- Feedback line in answers and docs: email support@kkvlabs.com, we read every message.
+- Docs: README names Google Analytics 4 (GA4) and Google Search Console (GSC), adds a comparison with Google's analytics-mcp, all 41 tools grouped by job, and an updated privacy section listing what is stored.
+
 ## 2026-11-24
 
 - New tools: `help` (short facts on setup, plans and billing, Google accounts, Bing, the client report, notes, privacy, troubleshooting and support) and `open_account_page` (a personal link that opens your account page already signed in; works once, expires in 15 minutes). 26 tools in all.

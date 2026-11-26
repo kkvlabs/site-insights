@@ -57,7 +57,7 @@ Google asks you to let Site Insights see your Google Analytics data and your Sea
 
 Site Insights asks you to confirm that Claude may read your data. Click Allow and you are sent back to Claude.
 
-Claude now shows Connected to Site Insights by KKV Labs and lists the tools it can use. Every tool is read only.
+Claude now shows Connected to Site Insights by KKV Labs and lists the tools it can use. Every Google and Bing tool is read only; the one exception, `feature_request`, only sends your feedback to the KKV Labs team.
 
 ![Claude shows Site Insights connected with 17 read only tools](img/claude-09-claude-connected-tools.png)
 

@@ -8,7 +8,7 @@ Site Insights by KKV Labs is built for people who look after many sites: agencie
 
 After you sign in, Site Insights finds every GA4 property and Search Console site your Google account can see and pairs them by domain. Each pair is one site. You can change a pair on your account page at https://insights.kkvlabs.com/account.
 
-Client sites under different Google logins? Click Add another Google account on the account page. Each linked account gets the same read only Google permissions, and sites from every account are paired by domain in one list.
+Client sites under different Google logins? Click Add another Google account on the account page (up to 3 Google accounts on Pro, 10 on Agency). Each linked account gets the same read only Google permissions, and sites from every account are paired by domain in one list.
 
 If you connect Bing on the account page, Bing sites are matched to your sites by domain too.
 
@@ -34,9 +34,25 @@ The ready-made prompt `client_summary_all_sites` builds one table across every c
 
 Ask "Write last month's client report for Client: Acme" and the assistant writes a client-ready report in the chat with the `client_report` tool, from key GA4 and Search Console numbers, channels, top queries and pages, AI visits, drops, quick wins and Bing when connected. The answer has a link, and the account page has a Client report box: both open the report on one page, ready to save as a PDF or an image and send to the client. The page is built live and nothing is stored. The ready-made prompt `monthly_client_report` does the same.
 
+### White-label reports (Agency plan)
+
+On the Agency plan, set your agency's name and logo in the Client report section of the account page. The report page then shows them instead of the "Prepared with Site Insights by KKV Labs" credit, so the PDF you send looks like your own. The logo is an https address of an image you host; we store the name and that address, not the image.
+
+### One account, several AI apps
+
+If your team uses several AI apps on one Site Insights account (for example Claude for the team and a client's own ChatGPT), open Connected apps on the account page. For each AI app, choose which switched on sites it can see, and switch on Hide search queries if that app should see numbers but not the words people searched. A hidden query comes back as a label such as "hidden query 3f9a1c2b".
+
+### Alerts
+
+Switch on the weekly email (every Monday, every site you switched on) and, on Pro and Agency, daily drop alerts: one email when a site's 7-day Google clicks fall more than 25% against the 7 days before.
+
 ### Site notes
 
 Write short dated notes per site on the account page, such as "client changed the menu". They come back with answers about that site, so a drop can be lined up with what changed.
+
+### Brand terms
+
+Set each client's brand terms (up to 10, misspellings too) on the account page, then ask for non-brand searches only. `top_queries`, `quick_wins` and `client_report` take `brand: "non_brand"`, which is usually what a client wants to see growing.
 
 ## Questions agencies ask
 
@@ -46,6 +62,9 @@ Write short dated notes per site on the account page, such as "client changed th
 - "How many visits did ChatGPT and Perplexity send each site last month?"
 - "Compare all my client sites by clicks this month."
 - "Write last month's client report for Client: Acme."
+- "Which platform sent Client: Acme fewer visitors this month?"
+- "Which of my client sites have pages losing clicks month after month?"
+- "Show non-brand clicks for Client: Acme, last 90 days."
 
 ## Give one Google account access to client properties
 
@@ -75,11 +94,13 @@ Then open https://insights.kkvlabs.com/account. If the new property is not liste
 
 | Plan | Price | Sites |
 |---|---|---|
-| Free | $0 | 1 site, 10 lookups a day |
-| Pro | $9 a month, or $99 a year | Up to 10 sites, no daily lookup limit (fair use) |
-| Agency | $49 a month, or $490 a year | Up to 50 sites, client labels and compare all sites, no daily lookup limit (fair use) |
+| Free | $0 | 1 site, 20 lookups a day |
+| Pro | $9 a month, or $99 a year | Up to 10 sites, no daily lookup limit (fair use), daily drop alerts, 7-day free trial |
+| Agency | $49 a month, or $490 a year | Up to 50 sites, client labels and compare all sites, no daily lookup limit (fair use), white-label client report |
 
-It is a flat price: not a price per site or per client. Agencies pay the same whether a client site is busy or quiet.
+It is a flat price: not a price per site or per client. Agencies pay the same whether a client site is busy or quiet. Full details: https://www.kkvlabs.com/site-insights/plans
+
+Feedback or a feature request? Email support@kkvlabs.com, we read every message.
 
 ## Teams
 
