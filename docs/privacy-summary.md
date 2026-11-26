@@ -55,7 +55,7 @@ Our use of data from Google follows the Google API Services User Data Policy, in
 - On the Agency plan, report branding: your agency name and the address of your logo image.
 - Your plan, billing status, trial end date, and where an upgrade came from (for example the plans page, the account page or a daily limit message).
 - A count of tool calls per day and per tool for plan limits, and failed calls with a short error reason (no tokens and no Google data).
-- Analytics, Search Console and Bing numbers only in a short cache: 30 minutes for Google and Bing reads, 60 minutes for PageSpeed Insights results. After that a cached copy is never used again and is cleared out.
+- Analytics, Search Console and Bing numbers only in a short cache: 30 minutes for Google and Bing reads, 60 minutes for PageSpeed Insights results. After that a cached copy is never used again and is deleted within about 10 minutes.
 
 Client reports are not stored. The report page you open from the account page or from a `client_report` answer is built live when you open it, and you can save it as a PDF or an image. Nothing about the report is stored, and there are no share links.
 
