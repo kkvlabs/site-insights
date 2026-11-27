@@ -26,6 +26,7 @@ There is nothing to install and no Google Cloud project to set up. This reposito
 - [Tools](#tools)
 - [Ready-made prompts](#ready-made-prompts)
 - [How it compares](#how-it-compares)
+- [Prefer a local server?](#prefer-a-local-server)
 - [Security and privacy](#security-and-privacy)
 - [Pricing](#pricing)
 - [FAQ](#faq)
@@ -217,6 +218,15 @@ The main choice is hosted or self-hosted. If you want a free, open source server
 Want to run Google's own server? KKV Labs has a step by step guide: https://www.kkvlabs.com/guides/how-to-set-up-google-analytics-mcp-server
 
 A longer comparison, including hosted tools, is on https://www.kkvlabs.com/site-insights
+
+## Prefer a local server?
+
+KKV Labs also makes [ga4-gsc-mcp](https://github.com/kkvlabs/ga4-gsc-mcp), a free open source MCP server you run yourself (MIT license).
+
+- Run it with `npx -y ga4-gsc-mcp`. It is on npm as `ga4-gsc-mcp` and in the MCP Registry as `com.kkvlabs/ga4-gsc-mcp`.
+- 36 read only tools for GA4, Search Console, Bing Webmaster Tools (with your own Bing API key) and PageSpeed Insights.
+- You bring your own Google Cloud OAuth client or gcloud credentials.
+- It runs locally in Claude Desktop, Claude Code, Cursor and other local MCP clients. It does not work in claude.ai or ChatGPT on the web, which need a hosted server like Site Insights.
 
 ## Security and privacy
 
