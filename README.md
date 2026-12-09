@@ -63,12 +63,15 @@ Site Insights by KKV Labs is also listed in the Claude connector directory: http
 
 Full guide with screenshots: [docs/claude.md](docs/claude.md)
 
-### ChatGPT (chatgpt.com on the web)
+### ChatGPT
 
-1. Open Plugins, click Add (top right), then Add custom MCP server.
-2. Name it `Site Insights by KKV Labs`, paste `https://insights.kkvlabs.com/mcp` as the Server URL and keep OAuth.
-3. Tick I understand and want to continue, then click Create as a plugin.
-4. Click Connect, sign in with Google and click Allow.
+Site Insights by KKV Labs is in the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6afdb4b6d6b08191984d27c8c4c54682).
+
+1. In ChatGPT, open Plugins and search `Site Insights`.
+2. Open Site Insights by KKV Labs and click Install plugin.
+3. Sign in with Google, tick both boxes and click Allow.
+
+If plugins are switched off in your workspace, you can still add `https://insights.kkvlabs.com/mcp` as a custom MCP server under Plugins, then Add.
 
 Full guide with screenshots: [docs/chatgpt.md](docs/chatgpt.md)
 
@@ -265,7 +268,7 @@ Yes. Site Insights by KKV Labs is a hosted one: `https://insights.kkvlabs.com/mc
 Add Site Insights as a custom connector in Claude with the link above, sign in with the Google account that can see your Search Console site, and switch the site on at https://insights.kkvlabs.com/account. Steps: [docs/claude.md](docs/claude.md).
 
 **How do I connect Google Analytics 4 to ChatGPT?**
-On chatgpt.com, open Plugins, click Add, then Add custom MCP server. Paste the link as the Server URL, keep OAuth, tick I understand and want to continue, click Create as a plugin, then sign in with Google. Steps: [docs/chatgpt.md](docs/chatgpt.md).
+Install Site Insights by KKV Labs from the ChatGPT plugin directory: open Plugins, search Site Insights, click Install plugin and sign in with Google. Listing: https://chatgpt.com/plugins/plugin_asdk_app_6afdb4b6d6b08191984d27c8c4c54682 Steps: [docs/chatgpt.md](docs/chatgpt.md).
 
 **How do I connect Google Search Console to Claude Code?**
 Run `claude mcp add --transport http --scope user site-insights https://insights.kkvlabs.com/mcp`, then type `/mcp` in Claude Code, pick site-insights and choose Authenticate. Steps: [docs/claude-code.md](docs/claude-code.md).

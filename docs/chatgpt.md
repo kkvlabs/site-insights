@@ -1,22 +1,31 @@
 # Connect Google Analytics and Search Console to ChatGPT
 
-To connect Google Analytics to ChatGPT, add Site Insights by KKV Labs as a custom MCP server on chatgpt.com, sign in with Google and switch on your sites. It takes a few minutes, it is read only, and it brings your Search Console data along too.
-
-Tested end to end on chatgpt.com (web, Plus plan) on 18 Nov 2026. Emails and developer details in the screenshots are blurred, and example.com answers use dummy numbers.
+To connect Google Analytics to ChatGPT, install Site Insights by KKV Labs from the ChatGPT plugin directory, sign in with Google and switch on your sites. It is read only, and it brings your Search Console data along too.
 
 Live version of this guide: https://www.kkvlabs.com/site-insights/chatgpt
 
-## What you need
+## Install from the ChatGPT plugin directory
 
-- ChatGPT on chatgpt.com in a browser. Checked with Plus on 18 Nov 2026. OpenAI's own help page lists custom MCP servers for Pro, Business, Enterprise and Edu.
-- A Google account that can see your GA4 property or Search Console site. Viewer is enough.
-- The Site Insights address:
+1. In ChatGPT, open Plugins in the left sidebar and search `Site Insights`. Or open the listing directly: https://chatgpt.com/plugins/plugin_asdk_app_6afdb4b6d6b08191984d27c8c4c54682
+
+![ChatGPT Plugins search for Site Insights with Site Insights by KKV Labs as the first result](img/chatgpt-00a-plugins-search.webp)
+
+2. Open Site Insights by KKV Labs and click Install plugin.
+
+![Site Insights by KKV Labs listing with the Install plugin button](img/chatgpt-00b-install-plugin.webp)
+
+3. Sign in with Google, tick both boxes (Analytics and Search Console) and allow ChatGPT. The sign in screens are the same as steps 4 to 6 below.
+4. Switch on the sites ChatGPT may read at https://insights.kkvlabs.com/account (step 7 below), then ask in a new chat.
+
+## Fallback: add it as a custom MCP server
+
+Use this only if plugins are switched off in your workspace. Tested end to end on chatgpt.com (web, Plus plan) on 18 Nov 2026. Emails and developer details in the screenshots are blurred, and example.com answers use dummy numbers.
+
+You need a Google account that can see your GA4 property or Search Console site (Viewer is enough) and the Site Insights address:
 
 ```
 https://insights.kkvlabs.com/mcp
 ```
-
-Adding a custom MCP server is done on chatgpt.com in a browser. Use a computer for the setup.
 
 ## Step 1: Open Plugins in ChatGPT
 

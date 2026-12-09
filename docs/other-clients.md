@@ -9,7 +9,7 @@ https://insights.kkvlabs.com/mcp
 | App | Basis |
 |---|---|
 | Claude (web, desktop, mobile) | Tested by us. Guide: [claude.md](claude.md) |
-| ChatGPT (chatgpt.com on the web) | Tested by us with Plus, 18 Nov 2026. Guide: [chatgpt.md](chatgpt.md) |
+| ChatGPT | In the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6afdb4b6d6b08191984d27c8c4c54682) since 9 Dec 2026. Guide: [chatgpt.md](chatgpt.md) |
 | Claude Code | Tested by us, 18 Nov 2026. Guide: [claude-code.md](claude-code.md) |
 | Cursor | Cursor docs, 18 Nov 2026 |
 | OpenAI Codex (CLI and IDE) | OpenAI Codex docs, 18 Nov 2026 |
